@@ -16,7 +16,7 @@ duration = 60
 freq = 3.995e9
 gain = 80
 channels=(0,)
-num_samps = 1000000 
+num_samps = 1024 
 
 x = np.arange(num_samps)
 
@@ -40,7 +40,7 @@ tx_metadata.end_of_burst = 1
 proto_c128 = ampl*WAVEFORMS['sine'](x,wave_freq,rate)
 proto_c64 = proto_c128.astype(dtype=np.complex64,order='C')
 
-plt.plot(x[:1024], proto_c64.real[:1024])
+plt.plot(x, proto_c64.real)
 
 #send the data from the USRP buffer
 #tx_buffer = np.zeros((1, num_samps), dtype=np.complex64)
