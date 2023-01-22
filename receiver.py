@@ -30,7 +30,7 @@ stream_cmd.num_samps = num_samps
 streamer.issue_stream_cmd(stream_cmd)
 
 #receive the data from the USRP buffer
-recv_buffer = np.zeros((1, num_samps), dtype=np.complex64)
+recv_buffer = np.zeros((1,num_samps), dtype=np.complex64)
 metadata = uhd.types.RXMetadata()
 
 
@@ -50,9 +50,10 @@ while total_samples<max_samples:
         
     #do something with the recv_buffer
     buffer.append(recv_samps)
-    print(total_samples)
+    print(recv_buffer)
+    print(np.shape(recv_buffer))
 
-plt.plot(buffer)
+plt.plot(np.arange(1024), recv_buffer[0])
 plt.show()
 
 stream_cmd = uhd.types.StreamCMD(uhd.types.StreamMode.stop_cont)
