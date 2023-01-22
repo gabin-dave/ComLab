@@ -1,5 +1,6 @@
 import uhd
 import numpy as np
+from matplotlib import pyplot as plt
 
 WAVEFORMS = {
     "sine": lambda n, tone_offset, rate: np.exp(n * 2j * np.pi * tone_offset / rate),
@@ -12,7 +13,7 @@ rate = 7.68e6
 wave_freq = 1e6
 ampl = 0.5
 duration = 60
-freq = 2.445e9
+freq = 3.995e9
 gain = 80
 channels=(0,)
 num_samps = 1000000 
@@ -39,6 +40,8 @@ tx_metadata.end_of_burst = 1
 proto_c128 = ampl*WAVEFORMS['sine'](x,wave_freq,rate)
 proto_c64 = proto_c128.astype(dtype=np.complex64,order='C')
 
+plt.plot(x[:1024], proto_c64.real[:1024])
+
 #send the data from the USRP buffer
 #tx_buffer = np.zeros((1, num_samps), dtype=np.complex64)
 count=0
@@ -52,6 +55,7 @@ while True:
         print("Bye")
         break
     
+plt.show()
 tx_metadata.end_of_burst = 1
 streamer.send(proto_c64,tx_metadata)
 
