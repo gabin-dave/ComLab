@@ -59,7 +59,7 @@ PSD = np.abs(np.fft.fft(recv_buffer[0]))**2 / (n_fft*sample_rate)
 PSD_log = 10.0*np.log10(PSD)
 PSD_shifted = np.fft.fftshift(PSD_log)
 
-f = np.arange(sample_rate/-2.0, sample_rate/2.0, sample_rate/N) # start, stop, step
+f = np.arange(sample_rate/-2.0, sample_rate/2.0, sample_rate/n_fft) # start, stop, step
 
 plt.plot(f, PSD_shifted)
 plt.xlabel("Frequency [Hz]")
