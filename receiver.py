@@ -13,7 +13,7 @@ usrp=uhd.usrp.MultiUSRP("type=b200") #("addr=192.168.80.55")
 
 usrp.set_rx_rate(sample_rate)
 usrp.set_rx_freq(uhd.types.TuneRequest(3.995e9))
-usrp.set_rx_gain(10)
+usrp.set_rx_gain(60)
 
 #set up the streamer
 st_args = uhd.usrp.StreamArgs("fc32", "sc16")
