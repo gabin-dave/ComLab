@@ -5,7 +5,7 @@ from matplotlib import pyplot as plt
 #some parameters
 n_fft = 1024
 sample_rate = 7.68e6
-length_sec = 5
+length_sec = 1
 gain = 60
 frequency = 3.995e9
 max_samples = length_sec*sample_rate
@@ -35,6 +35,7 @@ streamer.issue_stream_cmd(stream_cmd)
 recv_buffer = np.zeros((1,num_samps), dtype=np.complex64)
 metadata = uhd.types.RXMetadata()
 
+end_PSD = []
 
 total_samples = 0
 buffer = []
@@ -55,16 +56,19 @@ while total_samples<max_samples:
     print(recv_buffer)
     print(np.shape(recv_buffer))
 
-PSD = np.abs(np.fft.fft(recv_buffer[0]))**2 / (n_fft*sample_rate)
-PSD_log = 10.0*np.log10(PSD)
-PSD_shifted = np.fft.fftshift(PSD_log)
+    PSD = np.abs(np.fft.fft(recv_buffer[0]))**2 / (n_fft*sample_rate)
+    PSD_log = 10.0*np.log10(PSD)
+    PSD_shifted = np.fft.fftshift(PSD_log)
+
+    end_PSD.append(PSD_shifted)
 
 f = np.arange(sample_rate/-2.0, sample_rate/2.0, sample_rate/n_fft) # start, stop, step
 
-plt.plot(f, PSD_shifted)
-plt.xlabel("Frequency [Hz]")
-plt.ylabel("Magnitude [dB]")
-plt.grid(True)
+#plt.plot(f, PSD_shifted)
+#plt.xlabel("Frequency [Hz]")
+#plt.ylabel("Magnitude [dB]")
+#plt.grid(True)
+plt.imshow(end_PSD)
 plt.show()
 
 stream_cmd = uhd.types.StreamCMD(uhd.types.StreamMode.stop_cont)

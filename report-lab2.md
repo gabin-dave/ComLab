@@ -5,3 +5,8 @@ When computing the PSD, we observe the big difference between the one of a class
 
 ![](psd_square.png)
 *PSD of a received square wave*
+
+When receiving the PSD of the smiley signal, we graphically see that the bandwith is of 500 units. A unit corresponds to `sample_rate/n_ftt`, which is 7.5e3 Hz. So the bandwith's value is 7500x500 = 3.75 MHz
+
+![](waterfall_smiley.png)
+*Computed waterfall of the smiley*
